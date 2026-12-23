@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f3">
+  <meta name="description" content="Aswin Prakash’s FrameKit Desktop case study. Structural BIM quality checks, member numbering, and Revit view preparation, with clear evidence of what has been tested.">
+  <title>FrameKit Desktop — Aswin Prakash</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="./" aria-label="Aswin Prakash, home">aswin<span aria-hidden="true">✳</span></a>
+    <nav aria-label="Main navigation">
+      <a href="./#automation">Back to Revit automation</a>
+      <a class="nav-pill" href="./#contact">Get in touch</a>
+    </nav>
+  </header>
+
+  <main id="main" class="framekit-page wrap">
+    <section class="framekit-hero" aria-labelledby="framekit-title">
+      <div>
+        <p class="framekit-label">Structural BIM automation</p>
+        <h1 id="framekit-title">FrameKit Desktop</h1>
+        <p class="framekit-lead">A Windows tool for structural modelers to find member issues, preview numbering changes, and prepare Revit views for coordination.</p>
+        <ul class="framekit-tags" aria-label="Technologies">
+          <li>Revit API</li><li>pyRevit</li><li>C#</li><li>WebView2</li>
+        </ul>
+      </div>
+      <dl class="framekit-facts">
+        <div><dt>My contribution</dt><dd>Structural BIM workflow design and prototyping</dd></div>
+        <div><dt>Build reviewed</dt><dd>Windows x64, v3.1.0</dd></div>
+        <div><dt>Evidence</dt><dd>Packaged build, sample model, and automated tests</dd></div>
+      </dl>
+    </section>
+
+    <section class="framekit-section" aria-labelledby="framekit-workflow">
+      <h2 id="framekit-workflow">From a model check to a proposed change</h2>
+      <p>Before a drawing issue, blank or duplicate member marks and unexpected offsets can send a modeler back and forth between schedules and views. I designed FrameKit around one sequence that keeps the scope and the proposed change visible.</p>
+      <ol class="framekit-steps">
+        <li><strong>Scope the review</strong><span>Filter a member list by level and category, then inspect the flagged rows in a table, plan, or 3D preview.</span></li>
+        <li><strong>Preview the fix</strong><span>Check which members a numbering proposal would change and which existing marks it reserves.</span></li>
+        <li><strong>Review in Revit</strong><span>The connector is designed to hand proposed edits to Revit for confirmation. This step was exercised with a simulated host.</span></li>
+      </ol>
+      <p>In the fictional 41-member sample, two Level 01 beams with blank marks are proposed as <strong>B-004</strong> and <strong>B-005</strong>. The existing <strong>B-002</strong> brace mark stays reserved.</p>
+    </section>
+
+    <section class="framekit-section" aria-labelledby="framekit-status">
+      <h2 id="framekit-status">What’s verified and what’s unfinished</h2>
+      <div class="framekit-status-grid">
+        <article class="framekit-status">
+          <h3>Verified on sample data</h3>
+          <p>Tests passed for CSV loading and filtering, blank and duplicate mark checks, offset flags, plan and 3D preview controls, and scoped numbering proposals.</p>
+          <p class="framekit-test-note">134 Python tests and 25 JavaScript tests passed on the packaged build. Revit API behavior in those tests used simulated objects.</p>
+        </article>
+        <article class="framekit-status">
+          <h3>Implemented, live Revit testing pending</h3>
+          <p>The C# desktop app uses a local bridge to a background pyRevit connector. The package includes active-project selection, edit review in Revit, section-marker scans and selective hiding, and floor-by-floor 3D view creation with a chosen view template.</p>
+          <p>Installation and end-to-end use in Revit, version compatibility, and section-scan timings on real models still need validation.</p>
+        </article>
+        <article class="framekit-status">
+          <h3>Inspector concept</h3>
+          <p>The interface prototype shows how a modeler could review issues across plans, sections, and slab or loading markups. Automated comparison against drawing markups is still a proposed workflow.</p>
+        </article>
+      </div>
+      <figure class="framekit-figure">
+        <img src="assets/framekit-inspector-concept.webp" width="1500" height="940" loading="lazy" decoding="async" alt="Inspector interface with numbered issue markers on a sample structural frame and a review list showing a slab thickness mismatch.">
+        <figcaption>FrameKit Inspector concept with fictional data. The highlighted slab illustrates a proposed plan-to-section review.</figcaption>
+      </figure>
+    </section>
+
+    <footer class="framekit-footer">
+      <a class="framekit-button" href="./#automation">Explore more Revit automation <span aria-hidden="true">↗</span></a>
+    </footer>
+  </main>
+</body>
+</html>
